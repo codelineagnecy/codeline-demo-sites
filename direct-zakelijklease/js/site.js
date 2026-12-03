@@ -32,7 +32,7 @@ if(mk&&nav){
   mk.addEventListener('click',function(){var o=nav.classList.toggle('open');mk.setAttribute('aria-expanded',o?'true':'false');d.body.style.overflow=o?'hidden':''});
   $$('a.pg',nav).forEach(function(a){a.addEventListener('click',sluit)});
   d.addEventListener('keydown',function(e){if(e.key==='Escape')sluit()});
-  window.addEventListener('resize',function(){if(window.innerWidth>860)sluit()});
+  window.addEventListener('resize',function(){if(window.innerWidth>1040)sluit()});
 }
 
 /* reveal */
@@ -63,6 +63,27 @@ if(qz){
     var q=b.closest('.vraag');ant[q.dataset.q]=b.dataset.v;
     $$('button',q).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});toon();
   })});
+}
+
+/* aanbod filter + sorteer */
+var ab=$('#aanbod');
+if(ab){
+  var kaarten=$$('.auto-kaart',ab),ft='alle',tl=$('#telling'),leeg=$('#leeg');
+  var teken=function(){
+    var n=0;
+    kaarten.forEach(function(k){var ok=ft==='alle'||k.dataset.type===ft;k.hidden=!ok;if(ok)n++});
+    if(tl){var a=tl.querySelector('.n');if(a)a.textContent=n;}
+    if(leeg)leeg.classList.toggle('aan',n===0);
+  };
+  $$('.fchip').forEach(function(c){c.addEventListener('click',function(){
+    ft=c.dataset.f;$$('.fchip').forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});teken();
+  })});
+  var so=$('#sorteer');
+  if(so)so.addEventListener('change',function(){
+    var dir=so.value==='af'?-1:1;
+    kaarten.slice().sort(function(a,b){return (a.dataset.price-b.dataset.price)*dir}).forEach(function(k){ab.appendChild(k)});
+  });
+  teken();
 }
 
 /* contactformulier naar WhatsApp */
