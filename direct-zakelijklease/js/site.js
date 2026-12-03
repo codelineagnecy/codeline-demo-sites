@@ -86,6 +86,51 @@ if(ab){
   teken();
 }
 
+/* offerteformulier */
+var of=$('#offerte-form');
+if(of){
+  var NR2=NR,ENDPOINT=window.DZL_ENDPOINT||'';
+  var L={nl:{auto:'Voertuig',lease:'Leasevorm',duur:'Looptijd',km:'Kilometers per jaar',zonder:'Zonder aanbetaling',naam:'Naam',bedrijf:'Bedrijf',tel:'Telefoon',mail:'E-mail',bericht:'Opmerking',ja:'Ja',geen:'Geen voorkeur'},
+         ar:{auto:'المركبة',lease:'نوع التأجير',duur:'المدة',km:'الكيلومترات سنوياً',zonder:'بدون دفعة أولى',naam:'الاسم',bedrijf:'الشركة',tel:'الهاتف',mail:'البريد الإلكتروني',bericht:'ملاحظات',ja:'نعم',geen:'لا تفضيل'}};
+  var sel=function(id){var e=$('#'+id);return e.options[e.selectedIndex].textContent};
+  var data=function(){
+    var l=root.getAttribute('data-l'),T=L[l],v=function(n){return of.elements[n].value.trim()};
+    var rows=[[T.auto,of.auto.value?sel('o-auto'):T.geen],[T.lease,of.lease.value?sel('o-lease'):T.geen],[T.duur,sel('o-duur')],[T.km,sel('o-km')]];
+    if(of.zonder.checked)rows.push([T.zonder,T.ja]);
+    rows.push([T.naam,v('naam')],[T.bedrijf,v('bedrijf')],[T.tel,v('tel')],[T.mail,v('mail')],[T.bericht,v('bericht')]);
+    return rows.filter(function(r){return r[1]});
+  };
+  var foto=$('#o-foto'),FOTO=JSON.parse(foto.getAttribute('data-f')||'{}');
+  var teken=function(){
+    var dl=$('#o-lijst');dl.innerHTML='';
+    data().forEach(function(r){var a=d.createElement('dt'),b=d.createElement('dd');a.textContent=r[0];b.textContent=r[1];dl.appendChild(a);dl.appendChild(b)});
+    var u=FOTO[of.auto.value];
+    if(u){var im=new Image();im.onload=function(){if(of.auto.value&&FOTO[of.auto.value]===u){foto.style.backgroundImage='url("'+u+'")';foto.classList.add('aan')}};im.onerror=function(){foto.classList.remove('aan')};im.src=u;if(foto.dataset.u!==u)foto.classList.remove('aan');foto.dataset.u=u}else{foto.classList.remove('aan')}
+  };
+  var pre=(location.search.match(/[?&]auto=([^&]+)/)||[])[1];
+  if(pre){pre=decodeURIComponent(pre.replace(/\+/g,' '));$$('#o-auto option').forEach(function(o){if(o.value===pre)of.auto.value=pre})}
+  $$('input,select,textarea',of).forEach(function(e){e.addEventListener('input',teken);e.addEventListener('change',teken)});
+  $('.taal',d).addEventListener('click',function(){setTimeout(teken,0)});
+  teken();
+  of.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(of.website.value)return;
+    var bad=false;
+    ['naam','tel','mail'].forEach(function(n){var el=of.elements[n],ok=el.value.trim()&&(n!=='mail'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));el.classList.toggle('ongeldig',!ok);if(!ok)bad=true});
+    if(!of.ok.checked)bad=true;
+    $('#o-fout').hidden=!bad;
+    if(bad){var f=$('.ongeldig',of);if(f)f.focus();return}
+    var l=root.getAttribute('data-l');
+    var txt=(l==='ar'?'طلب عرض سعر\n':'Offerteaanvraag\n')+data().map(function(r){return r[0]+': '+r[1]}).join('\n');
+    if(ENDPOINT){
+      fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt,fields:data()})}).then(function(){$('#o-klaar').hidden=false});
+    }else{
+      window.open('https://wa.me/'+NR2+'?text='+encodeURIComponent(txt),'_blank','noopener');
+      $('#o-klaar').hidden=false;
+    }
+  });
+}
+
 /* contactformulier naar WhatsApp */
 var fm=$('#wa-form');
 if(fm){
