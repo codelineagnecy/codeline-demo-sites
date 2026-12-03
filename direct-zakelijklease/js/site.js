@@ -71,7 +71,7 @@ if(ab){
   var kaarten=$$('.auto-kaart',ab),ft='alle',tl=$('#telling'),leeg=$('#leeg');
   var teken=function(){
     var n=0;
-    kaarten.forEach(function(k){var ok=ft==='alle'||k.dataset.type===ft;k.hidden=!ok;if(ok)n++});
+    kaarten.forEach(function(k){var ok=ft==='alle'||(' '+k.dataset.tags+' ').indexOf(' '+ft+' ')>-1;k.hidden=!ok;if(ok)n++});
     if(tl){var a=tl.querySelector('.n');if(a)a.textContent=n;}
     if(leeg)leeg.classList.toggle('aan',n===0);
   };
