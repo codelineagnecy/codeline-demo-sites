@@ -112,7 +112,7 @@ function bg(p){
   return '<rect width="800" height="400" fill="url(#'+p+'bg)"/><ellipse cx="400" cy="300" rx="420" ry="150" fill="url(#'+p+'spot)"/>'+
    '<rect y="324" width="800" height="76" fill="url(#'+p+'floor)"/><rect y="323.5" width="800" height="1" fill="#fff" opacity=".1"/>';
 }
-function wm(){return '<text x="788" y="391" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="11" letter-spacing="1.5" fill="#fff" opacity=".4">DMR EXCLUSIVE · VELGEN STUDIO</text>'}
+function wm(left){return '<text x="'+(left?12:788)+'" y="391" text-anchor="'+(left?'start':'end')+'" font-family="Inter,Arial,sans-serif" font-size="11" letter-spacing="1.5" fill="#fff" opacity=".4">DMR EXCLUSIVE · VELGEN STUDIO</text>'}
 
 function car(p,key,bc,st,wc,inch,drop,withBg){
   var B=BODIES[key],r=f1(inch*12.7*B.pm),dy=f1(drop*B.pm),cy=290-B.R,c=bc[1],o='';
@@ -181,28 +181,31 @@ function studio(root){
     draw();
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){setMode(t.dataset.tab)})});
+  function useImage(im,preset){
+    var m=1600,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');
+    c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    var s2=Math.min(800/c.width,400/c.height);
+    S.iw=c.width*s2;S.ih=c.height*s2;S.ix=(800-S.iw)/2;S.iy=(400-S.ih)/2;
+    try{S.photo=c.toDataURL('image/jpeg',.9)}catch(e){S.photo=im.src}
+    if(preset){S.pr=Math.round(preset.r*S.iw);S.sx=preset.sx;S.pos=preset.p.map(function(q){return {x:S.ix+q[0]*S.iw,y:S.iy+q[1]*S.ih}})}
+    else{S.pr=Math.round(S.ih*.14);S.sx=1;S.pos=[{x:S.ix+S.iw*.27,y:S.iy+S.ih*.68},{x:S.ix+S.iw*.74,y:S.iy+S.ih*.68}]}
+    if(pr)pr.value=S.pr;
+    if(sxI)sxI.value=Math.round(S.sx*100);
+    var h=$('[data-k=hint]',root);if(h)h.hidden=false;
+    draw();
+  }
   if(file)file.addEventListener('change',function(){
     var f=file.files&&file.files[0];if(!f)return;
     var fr=new FileReader();
-    fr.onload=function(){
-      var im=new Image();
-      im.onload=function(){
-        var m=1600,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');
-        c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
-        c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-        var s2=Math.min(800/c.width,400/c.height);
-        S.iw=c.width*s2;S.ih=c.height*s2;S.ix=(800-S.iw)/2;S.iy=(400-S.ih)/2;
-        S.photo=c.toDataURL('image/jpeg',.9);
-        S.pr=Math.round(S.ih*.14);S.sx=1;
-        S.pos=[{x:S.ix+S.iw*.27,y:S.iy+S.ih*.68},{x:S.ix+S.iw*.74,y:S.iy+S.ih*.68}];
-        if(pr){pr.value=S.pr}
-        if(sxI)sxI.value=100;
-        var h=$('[data-k=hint]',root);if(h)h.hidden=false;
-        draw();
-      };
-      im.src=fr.result;
-    };
+    fr.onload=function(){var im=new Image();im.onload=function(){useImage(im,null)};im.src=fr.result};
     fr.readAsDataURL(f);
+  });
+  var demo=$('[data-k=demo]',root);
+  if(demo)demo.addEventListener('click',function(){
+    var im=new Image();
+    im.onload=function(){useImage(im,{r:31.5/565,sx:.97,p:[[.208,.5972],[.7938,.6077]]})};
+    im.src=demo.getAttribute('data-src');
   });
   if(pr)pr.addEventListener('input',function(){S.pr=+pr.value;draw()});
   if(sxI)sxI.addEventListener('input',function(){S.sx=sxI.value/100;draw()});
@@ -274,9 +277,9 @@ function studio(root){
         S.pos.forEach(function(p,i){
           o+='<g class="pw" data-i="'+i+'" transform="translate('+f1(p.x)+' '+f1(p.y)+') scale('+S.sx+' 1)" style="cursor:grab"><circle class="soft" r="'+(S.pr+3)+'" fill="rgba(0,0,0,.35)"/>'+wheel(S.pr,S.st,wc,0)+'<circle class="guide" r="'+(S.pr+6)+'" fill="none" stroke="#e5202e" stroke-width="1.5" stroke-dasharray="4 4"/></g>';
         });
-        o+=wm();
+        o+=wm(true);
       }else{
-        o+='<g font-family="Inter,Arial,sans-serif" text-anchor="middle"><circle cx="400" cy="170" r="46" fill="none" stroke="#e5202e" stroke-width="1.5" stroke-dasharray="5 5"/><text x="400" y="176" font-size="30" fill="#e5202e">+</text><text x="400" y="252" font-size="18" fill="#f4f4f5">Upload een zijaanzicht-foto van je auto</text><text x="400" y="278" font-size="13" fill="#9a9aa3">Daarna sleep je de velgen op de juiste plek</text></g>';
+        o+='<g font-family="Inter,Arial,sans-serif" text-anchor="middle"><circle cx="400" cy="170" r="46" fill="none" stroke="#e5202e" stroke-width="1.5" stroke-dasharray="5 5"/><text x="400" y="176" font-size="30" fill="#e5202e">+</text><text x="400" y="252" font-size="18" fill="#f4f4f5">Upload een zijaanzicht-foto van je auto</text><text x="400" y="278" font-size="13" fill="#9a9aa3">Daarna sleep je de velgen op de juiste plek, of probeer de voorbeeldfoto</text></g>';
       }
     }
     stage.innerHTML=o;
