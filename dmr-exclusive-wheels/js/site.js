@@ -6,6 +6,9 @@ var $=function(s,c){return (c||d).querySelector(s)};
 var $$=function(s,c){return [].slice.call((c||d).querySelectorAll(s))};
 root.classList.add('ready');
 
+var kop=$('.kop');
+var scr=function(){if(kop)kop.classList.toggle('vast',window.scrollY>30)};scr();window.addEventListener('scroll',scr,{passive:true});
+
 var mk=$('.menu-knop'),nav=$('.nav');
 function sluit(){if(nav){nav.classList.remove('open');if(mk)mk.setAttribute('aria-expanded','false');d.body.style.overflow=''}}
 if(mk&&nav){
@@ -46,4 +49,19 @@ if(f){
     else{var a=d.createElement('textarea');a.value=t;d.body.appendChild(a);a.select();try{d.execCommand('copy');ok()}catch(x){}d.body.removeChild(a)}
   });
 }
+})();
+
+(function(){
+  document.querySelectorAll('.reel[data-reel]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||a.classList.contains('aan'))return;
+      e.preventDefault();
+      var f=document.createElement('iframe');
+      f.src='https://www.instagram.com/reel/'+a.getAttribute('data-reel')+'/embed/';
+      f.title='Instagram reel van DMR Exclusive';
+      f.allow='autoplay; encrypted-media; fullscreen';
+      f.setAttribute('allowfullscreen','');
+      a.textContent='';a.classList.add('aan');a.appendChild(f);
+    });
+  });
 })();

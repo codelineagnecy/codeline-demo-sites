@@ -112,7 +112,7 @@ function bg(p){
   return '<rect width="800" height="400" fill="url(#'+p+'bg)"/><ellipse cx="400" cy="300" rx="420" ry="150" fill="url(#'+p+'spot)"/>'+
    '<rect y="324" width="800" height="76" fill="url(#'+p+'floor)"/><rect y="323.5" width="800" height="1" fill="#fff" opacity=".1"/>';
 }
-function wm(left){return '<text x="'+(left?12:788)+'" y="391" text-anchor="'+(left?'start':'end')+'" font-family="Inter,Arial,sans-serif" font-size="11" letter-spacing="1.5" fill="#fff" opacity=".4">DMR EXCLUSIVE · VELGEN STUDIO</text>'}
+function wm(left){return '<text x="'+(left?12:788)+'" y="'+(left?391:352)+'" text-anchor="'+(left?'start':'end')+'" font-family="Inter,Arial,sans-serif" font-size="11" letter-spacing="1.5" fill="#fff" opacity=".4">DMR EXCLUSIVE · VELGEN STUDIO</text>'}
 
 function car(p,key,bc,st,wc,inch,drop,withBg){
   var B=BODIES[key],r=f1(inch*12.7*B.pm),dy=f1(drop*B.pm),cy=290-B.R,c=bc[1],o='';
@@ -150,7 +150,7 @@ function tireInfo(key,inch){
 /* ---------- studio ---------- */
 function studio(root){
   var full=root.getAttribute('data-mode')==='full';
-  var stage=$('.stage-svg',root),S={zoom:false,mode:'car',body:'suv',bc:3,st:'five',wc:3,inch:20,drop:0,spin:false,pr:48,sx:1,pos:[{x:0,y:0},{x:0,y:0}],photo:null,ix:0,iy:0,iw:800,ih:400};
+  var stage=$('.stage-svg',root),S={zoom:false,mode:'car',body:'coupe',bc:3,st:'five',wc:3,inch:20,drop:0,spin:false,pr:48,sx:1,pos:[{x:0,y:0},{x:0,y:0}],photo:null,ix:0,iy:0,iw:800,ih:400};
   var uid='s'+Math.random().toString(36).slice(2,5)+'_';
 
   function fill(sel,items,fn){var c=$(sel,root);if(!c)return null;c.innerHTML='';items.forEach(function(it,i){c.appendChild(fn(it,i))});return c}
@@ -170,7 +170,7 @@ function studio(root){
   var spinB=$('[data-k=spin]',root);
   if(spinB)spinB.addEventListener('click',function(){S.spin=!S.spin;draw()});
   var rs=$('[data-k=reset]',root);
-  if(rs)rs.addEventListener('click',function(){S.body='suv';S.bc=3;S.st='five';S.wc=3;S.inch=20;S.drop=0;S.spin=false;S.zoom=false;clampInch();draw()});
+  if(rs)rs.addEventListener('click',function(){S.body='coupe';S.bc=3;S.st='five';S.wc=3;S.inch=20;S.drop=0;S.spin=false;S.zoom=false;clampInch();draw()});
 
   /* foto-modus */
   var pr=$('[data-k=pr]',root),sxI=$('[data-k=sx]',root),file=$('[data-k=file]',root),tabs=$$('[data-tab]',root);
@@ -243,7 +243,7 @@ function studio(root){
     im.src=url;
   });
 
-  var cur=[0,0,800,400],raf=0;
+  var cur=[0,28,800,336],raf=0;
   function setVB(t){
     cancelAnimationFrame(raf);
     var from=cur.slice(),t0=null,dur=380;
@@ -284,7 +284,7 @@ function studio(root){
     }
     stage.innerHTML=o;
     stage.classList.toggle('draait',S.spin);
-    var tvb=[0,0,800,400];
+    var tvb=S.mode==='car'?[0,28,800,336]:[0,0,800,400];
     if(S.mode==='car'&&S.zoom){var Bz=BODIES[S.body];tvb=[Bz.w[1]-125,Bz.w[0]*0+(290-Bz.R+GY)-70,250,125]}
     setVB(tvb);
     if(zoomB)zoomB.setAttribute('aria-pressed',S.zoom?'true':'false');
