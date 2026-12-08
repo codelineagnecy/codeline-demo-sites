@@ -263,5 +263,6 @@ html:not(.ready) .reveal{opacity:1;transform:none}
 .reel.aan::before{display:none}
 .reel.aan:hover{transform:none}
 .reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-@media(max-width:1040px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);padding-bottom:8px}.reel{flex:0 0 72%;scroll-snap-align:start}}
+@media(max-width:1040px){.reel{padding:16px}.reel-t{font-size:1.2rem}.reel-play{width:56px;height:56px;margin:-36px 0 0 -28px}}
+@media(max-width:760px){.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);padding-bottom:8px}.reel{flex:0 0 58%;max-width:280px;scroll-snap-align:start}}
+
