@@ -116,8 +116,8 @@ p+p{margin-top:14px}
 .form input:focus-visible,.form textarea:focus-visible{outline:2px solid var(--zwart);outline-offset:1px}
 .form .knop{justify-self:start;background:var(--zwart);color:#fff;margin-top:14px}
 .form .knop:hover{background:var(--kleur);color:var(--op)}
-.wa{position:fixed;right:20px;bottom:20px;z-index:25;display:inline-flex;align-items:center;gap:10px;background:#1fa855;color:#fff;text-decoration:none;font-weight:500;font-size:16.5px;padding:13px 20px 13px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.28);transition:transform .2s,background .2s}
-.wa:hover{background:#178f48;transform:translateY(-2px)}
+.wa{position:fixed;right:20px;bottom:20px;z-index:25;display:inline-flex;align-items:center;gap:10px;background:#0b0b0c;color:#fff;text-decoration:none;font-weight:500;font-size:16.5px;padding:13px 20px 13px 16px;border-radius:999px;box-shadow:0 0 0 2px #fff,0 6px 20px rgba(0,0,0,.3);transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.wa:hover{background:#fff;color:#0b0b0c;box-shadow:0 0 0 2px #0b0b0c,0 6px 20px rgba(0,0,0,.3);transform:translateY(-2px)}
 .wa svg{flex:none}
 /* footer */
 .voet{background:var(--zwart);color:rgba(255,255,255,.78);padding:56px 0 30px;font-size:16px}
