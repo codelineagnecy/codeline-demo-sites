@@ -6,81 +6,64 @@
 <title>Küsters Schilderwerken · Concept</title>
 <meta name="description" content="Conceptwebsite voor Küsters Schilderwerken van Lars Küsters.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#121212">
-<link rel="stylesheet" href="css/style.css?v=1">
-<script>document.documentElement.classList.add('js')</script>
-<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preload" href="fonts/jost-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
-<body>
+<body class="home">
+<a class="skip" href="#inhoud">Naar de inhoud</a>
 <header class="kop" id="kop">
   <a class="wm" href="index.html" aria-label="Küsters Schilderwerken, home"><b>KÜSTERS</b><i>SCHILDERWERKEN</i></a>
-  <nav class="nav" id="nav" aria-label="Menu"><a href="index.html" aria-current="page">Home</a><a href="diensten.html">Diensten</a><a href="contact.html">Contact</a><a class="nav-cta" href="contact.html#offerte">Offerte aanvragen</a></nav>
+  <nav class="nav" id="nav" aria-label="Hoofdmenu"><a href="index.html" aria-current="page">Home</a><a href="diensten.html">Diensten</a><a href="contact.html">Contact</a><a class="nav-cta" href="contact.html#offerte">Offerte aanvragen</a></nav>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
 </header>
-<main>
+<main id="inhoud">
 
 <section class="hero">
-  <div class="wrap hero-in">
-    <div class="hero-t">
-      <p class="kicker">Lars Küsters</p>
-      <h1><span class="h1a">KÜSTERS</span><span class="lijn"></span><span class="h1b">SCHILDERWERKEN</span></h1>
-      <p class="lead">Schilderwerk voor binnen en buiten, rustig uitgevoerd en netjes opgeleverd.</p>
-      <p class="acties"><a class="knop" href="contact.html#offerte">Offerte aanvragen</a><a class="link" href="diensten.html">Bekijk de diensten</a></p>
+  <div class="wrap hero-top">
+    <h1 class="merk"><span class="m1">KÜSTERS</span><span class="m2">SCHILDERWERKEN</span></h1>
+    <div class="hero-zij">
+      <p>Schilderwerk voor binnen en buiten. Mail of bel Lars voor een offerte.</p>
+      <p class="acties"><a class="knop" href="contact.html#offerte">Offerte aanvragen</a><a class="tel" href="tel:+31657734678">06 57 73 46 78</a></p>
     </div>
-    <figure class="hero-f">
-      <img src="img/hero.jpg" width="1079" height="962" alt="De zwarte bedrijfsbus van Küsters Schilderwerken met ladders op het dak en witte belettering">
-      <figcaption>Foto: bletrix.nl, via Instagram</figcaption>
-    </figure>
   </div>
-  <div class="strook" aria-hidden="true"><i style="--c:#ece8df"></i><i style="--c:#d6c7ad"></i><i style="--c:#9aa58f"></i><i style="--c:#b88a74"></i><i style="--c:#2f4257"></i><i style="--c:#3b3d3f"></i></div>
+  <figure class="hero-foto">
+    <img src="img/hero.jpg" width="2158" height="1144" alt="Achterkant en zijkant van de zwarte bedrijfsbus met ladders op het dak en de witte belettering Küsters Schilderwerken" fetchpriority="high">
+    <figcaption>Foto: bletrix.nl, via Instagram</figcaption>
+  </figure>
 </section>
 
-<section class="sec" id="kleur">
+<section class="vlak" id="kleur">
+  <div class="wrap vlak-in">
+    <div class="vlak-t">
+      <h2>Welke kleur wordt het?</h2>
+      <p>Kies een kleur uit de waaier. De pagina kleurt mee, zodat je ziet hoe het staat voordat er verf op de muur komt.</p>
+    </div>
+    <p class="vlak-naam" aria-live="polite"><span id="kn">Salie</span></p>
+    <div class="waaier" role="group" aria-label="Kleuren"><button type="button" class="chip" data-n="Salie" data-c="#8a9680" aria-pressed="true"><span class="blok" style="background:#8a9680"></span><span class="lab">Salie</span></button><button type="button" class="chip" data-n="Kalkwit" data-c="#e8e5dc" aria-pressed="false"><span class="blok" style="background:#e8e5dc"></span><span class="lab">Kalkwit</span></button><button type="button" class="chip" data-n="Zand" data-c="#cdbb9b" aria-pressed="false"><span class="blok" style="background:#cdbb9b"></span><span class="lab">Zand</span></button><button type="button" class="chip" data-n="Poederroze" data-c="#dcbdb4" aria-pressed="false"><span class="blok" style="background:#dcbdb4"></span><span class="lab">Poederroze</span></button><button type="button" class="chip" data-n="Oker" data-c="#c99a2e" aria-pressed="false"><span class="blok" style="background:#c99a2e"></span><span class="lab">Oker</span></button><button type="button" class="chip" data-n="Steengrijs" data-c="#8d9091" aria-pressed="false"><span class="blok" style="background:#8d9091"></span><span class="lab">Steengrijs</span></button><button type="button" class="chip" data-n="Petrol" data-c="#2b5560" aria-pressed="false"><span class="blok" style="background:#2b5560"></span><span class="lab">Petrol</span></button><button type="button" class="chip" data-n="Inkt" data-c="#25324a" aria-pressed="false"><span class="blok" style="background:#25324a"></span><span class="lab">Inkt</span></button></div>
+    <p class="klein">Kleuren en namen zijn voorbeelden. De echte kleur kiezen we samen op de muur.</p>
+  </div>
+</section>
+
+<section class="blok2" id="diensten">
   <div class="wrap duo">
-    <div class="tekst rv">
-      <h2>Kijk eerst hoe een kleur staat</h2>
-      <p>Kies een kleur voor de muur en zie meteen het effect in een voorbeeldkamer. Zo praat je over een kleur voordat de kwast de muur raakt.</p>
-      <div class="swatches" role="group" aria-label="Kies een muurkleur"><button type="button" class="sw" data-c="#ece8df" data-t="#2a2a2a" style="--c:#ece8df;--t:#2a2a2a" aria-pressed="true"><span>Kalkwit</span></button><button type="button" class="sw" data-c="#d6c7ad" data-t="#2a2a2a" style="--c:#d6c7ad;--t:#2a2a2a" aria-pressed="false"><span>Zandsteen</span></button><button type="button" class="sw" data-c="#9aa58f" data-t="#2a2a2a" style="--c:#9aa58f;--t:#2a2a2a" aria-pressed="false"><span>Saliegroen</span></button><button type="button" class="sw" data-c="#b88a74" data-t="#2a2a2a" style="--c:#b88a74;--t:#2a2a2a" aria-pressed="false"><span>Klei</span></button><button type="button" class="sw" data-c="#2f4257" data-t="#ece8df" style="--c:#2f4257;--t:#ece8df" aria-pressed="false"><span>Inktblauw</span></button><button type="button" class="sw" data-c="#3b3d3f" data-t="#ece8df" style="--c:#3b3d3f;--t:#ece8df" aria-pressed="false"><span>Antraciet</span></button></div>
-      <p class="naam" id="kleurnaam">Kalkwit</p>
-      <p class="klein">Kleuren en namen zijn voorbeelden. De echte kleur kiezen we samen op de muur.</p>
-    </div>
-    <div class="kamerwrap rv"><svg class="kamer" viewBox="0 0 640 400" role="img" aria-label="Voorbeeldkamer waarvan de muurkleur verandert">
-  <rect width="640" height="400" fill="var(--muur)" class="muur"/>
-  <rect y="300" width="640" height="100" fill="#cfc7b8"/>
-  <rect y="292" width="640" height="10" fill="#f4f1ea"/>
-  <rect x="60" y="70" width="170" height="150" fill="#f4f1ea"/>
-  <rect x="70" y="80" width="150" height="130" fill="#dfe6ea"/>
-  <path d="M145 80v130M70 145h150" stroke="#f4f1ea" stroke-width="6"/>
-  <rect x="440" y="60" width="110" height="232" fill="#f4f1ea"/>
-  <rect x="450" y="70" width="90" height="222" fill="var(--deur)" class="deur"/>
-  <circle cx="525" cy="190" r="4" fill="#b8975a"/>
-  <rect x="270" y="250" width="130" height="42" rx="3" fill="#2a2a2a"/>
-  <rect x="285" y="215" width="100" height="40" rx="3" fill="#3a3a3a"/>
-</svg></div>
+    <div><h2>Wat we schilderen</h2><p class="intro">Van een enkele kamer tot het houtwerk om het huis.</p><p><a class="link" href="diensten.html">Alle diensten</a></p></div>
+    <ul class="lijst"><li><h3>Binnenschilderwerk</h3><p>Muren, plafonds en kozijnen in huis of op kantoor. Netjes afgeplakt en strak afgewerkt.</p></li><li><h3>Buitenschilderwerk</h3><p>Kozijnen, deuren en houtwerk aan de buitenkant, met een voorbehandeling die tegen het weer kan.</p></li><li><h3>Houtwerk en lakwerk</h3><p>Deuren, trappen en plinten die opnieuw een gladde, duurzame laklaag krijgen.</p></li><li><h3>Kleuradvies</h3><p>Samen bepalen welke kleur bij de ruimte past, met een proef op de muur voordat je kiest.</p></li></ul>
   </div>
 </section>
 
-<section class="sec donker" id="diensten">
-  <div class="wrap">
-    <h2 class="rv">Waar we mee helpen</h2>
-    <ul class="dlijst"><li class="rij rv"><span class="nr">01</span><h3>Binnenschilderwerk</h3><p>Muren, plafonds en kozijnen in huis of op kantoor. Netjes afgeplakt, gladde afwerking.</p></li><li class="rij rv"><span class="nr">02</span><h3>Buitenschilderwerk</h3><p>Kozijnen, deuren, gevelbeplating en ander houtwerk, met voorbehandeling tegen het weer.</p></li><li class="rij rv"><span class="nr">03</span><h3>Houtwerk en lakwerk</h3><p>Deuren, trappen en plinten die opnieuw een strakke, duurzame laklaag krijgen.</p></li><li class="rij rv"><span class="nr">04</span><h3>Kleuradvies</h3><p>Samen kijken welke kleur bij de ruimte past, met een proef op de muur voor je kiest.</p></li></ul>
-    <p class="meer"><a class="link" href="diensten.html">Alle diensten</a></p>
+<section class="blok2 grijs" id="werkwijze">
+  <div class="wrap duo">
+    <div><h2>Zo werkt het</h2><p class="klein">Voorbeeld van een werkwijze. Lars past dit aan zoals hij echt werkt.</p></div>
+    <ol class="stappen"><li><h3>Kennismaking</h3><p>We bekijken de ruimte en bespreken wat er geschilderd moet worden.</p></li><li><h3>Offerte</h3><p>Je krijgt een duidelijke offerte met wat erin zit en wanneer we kunnen beginnen.</p></li><li><h3>Uitvoering</h3><p>Afplakken, voorbereiden en schilderen, met oog voor de details.</p></li><li><h3>Oplevering</h3><p>We lopen samen door het werk en ruimen alles netjes op.</p></li></ol>
   </div>
 </section>
 
-<section class="sec" id="werkwijze">
-  <div class="wrap">
-    <h2 class="rv">Zo gaat het in zijn werk</h2>
-    <ol class="stappen"><li class="rv"><b>Kennismaking</b><p>We kijken samen naar de ruimte en wat je wilt laten schilderen.</p></li><li class="rv"><b>Offerte</b><p>Je krijgt een duidelijke offerte met wat erin zit en wanneer we kunnen starten.</p></li><li class="rv"><b>Uitvoering</b><p>Afplakken, voorbereiden en schilderen, met oog voor de details.</p></li><li class="rv"><b>Oplevering</b><p>We lopen samen door het werk en maken alles netjes schoon.</p></li></ol>
-    <p class="klein">Voorbeeld van een werkwijze. Lars past dit aan naar hoe hij echt werkt.</p>
-  </div>
-</section>
-
-<section class="sec cta" id="contact">
+<section class="cta" id="contact">
   <div class="wrap cta-in">
     <h2>Schilderwerk in de planning?</h2>
-    <p>Stuur een mail of een bericht via Instagram. Dan kijken we wat er nodig is.</p>
-    <p class="acties"><a class="knop" href="mailto:info@kustersschilderwerken.com">info@kustersschilderwerken.com</a><a class="link" href="https://www.instagram.com/kustersschilderwerken/" rel="noopener">Instagram</a></p>
+    <p>Mail of bel Lars en vertel kort wat er geschilderd moet worden.</p>
+    <p class="acties"><a class="knop" id="offerte-knop" href="contact.html#offerte">Offerte aanvragen</a><a class="tel" href="tel:+31657734678">06 57 73 46 78</a><span class="gekozen" id="gekozen" hidden></span></p>
   </div>
 </section>
 </main>
@@ -88,9 +71,9 @@
   <div class="voet-in">
     <div class="wm wm-v"><b>KÜSTERS</b><i>SCHILDERWERKEN</i></div>
     <ul><li><a href="index.html">Home</a></li><li><a href="diensten.html">Diensten</a></li><li><a href="contact.html">Contact</a></li></ul>
-    <ul><li><a href="mailto:info@kustersschilderwerken.com">info@kustersschilderwerken.com</a></li><li><a href="https://www.instagram.com/kustersschilderwerken/" rel="noopener">Instagram @kustersschilderwerken</a></li></ul>
+    <ul><li><a href="mailto:info@kustersschilderwerken.com">info@kustersschilderwerken.com</a></li><li><a href="tel:+31657734678">06 57 73 46 78</a></li><li><a href="https://www.instagram.com/kustersschilderwerken/" rel="noopener">Instagram</a></li></ul>
   </div>
-  <p class="voet-o">Conceptontwerp door CodeLine Agency, niet de officiële website.</p>
+  <p class="voet-o">Conceptontwerp door CodeLine Agency, niet de officiële website. Foto op de homepage: bletrix.nl, via Instagram.</p>
 </div></footer>
 <script src="js/site.js"></script>
 </body>
