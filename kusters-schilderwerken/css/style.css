@@ -92,6 +92,12 @@ p+p{margin-top:14px}
 .cta .knop:hover{background:var(--kleur);color:var(--op)}
 .gekozen{font-size:15.5px;color:var(--mut)}
 .gekozen i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:7px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.over .groot{font-size:clamp(24px,3vw,34px);font-weight:500;line-height:1.25;letter-spacing:-.01em;margin-bottom:22px;max-width:24ch}
+.over p{max-width:58ch}
+.punten{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px}
+.punten li{border-top:2px solid var(--inkt);padding-top:16px}
+.punten h3{font-size:21px}
+.punten p{color:var(--mut);font-size:16.5px;margin:0}
 /* subpagina's */
 .pagekop{background:var(--zwart);color:#fff;padding:clamp(120px,15vw,190px) 0 clamp(44px,6vw,72px)}
 .pagekop h1{font-size:clamp(38px,6.6vw,92px);max-width:16ch;letter-spacing:-.02em}
@@ -110,6 +116,9 @@ p+p{margin-top:14px}
 .form input:focus-visible,.form textarea:focus-visible{outline:2px solid var(--zwart);outline-offset:1px}
 .form .knop{justify-self:start;background:var(--zwart);color:#fff;margin-top:14px}
 .form .knop:hover{background:var(--kleur);color:var(--op)}
+.wa{position:fixed;right:20px;bottom:20px;z-index:25;display:inline-flex;align-items:center;gap:10px;background:#1fa855;color:#fff;text-decoration:none;font-weight:500;font-size:16.5px;padding:13px 20px 13px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.28);transition:transform .2s,background .2s}
+.wa:hover{background:#178f48;transform:translateY(-2px)}
+.wa svg{flex:none}
 /* footer */
 .voet{background:var(--zwart);color:rgba(255,255,255,.78);padding:56px 0 30px;font-size:16px}
 .voet-in{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:32px;align-items:start}
@@ -123,6 +132,7 @@ p+p{margin-top:14px}
   .m1{font-size:17vw}
   .m2{font-size:4.2vw}
   .duo{grid-template-columns:1fr}
+  .punten{grid-template-columns:1fr;gap:20px}
   .voet-in{grid-template-columns:1fr}
   .burger{display:block}
   .nav{position:fixed;inset:0;background:var(--zwart);flex-direction:column;justify-content:center;gap:26px;opacity:0;visibility:hidden;transition:opacity .25s}
@@ -133,6 +143,8 @@ p+p{margin-top:14px}
   .chip .blok{height:64px}
 }
 @media (max-width:520px){
+  .wa{padding:14px;right:16px;bottom:16px}
+  .wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .gegevens{grid-template-columns:1fr;gap:2px}
   .gegevens dd{margin-bottom:12px}
   .chip{width:calc(33.33% - 10px)}

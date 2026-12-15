@@ -17,6 +17,7 @@ chips.forEach(function(c){c.addEventListener('click',function(){
   kn.textContent=c.dataset.n;
   if(gk){gk.hidden=false;gk.innerHTML='<i style="background:'+col+'"></i>Gekozen kleur: '+c.dataset.n}
   if(ok){ok.href='contact.html?kleur='+encodeURIComponent(c.dataset.n)+'#offerte'}
+  var wa=document.getElementById('wa');if(wa){wa.href='https://wa.me/31657734678?text='+encodeURIComponent('Hallo Lars, ik wil graag een offerte voor schilderwerk. Ik denk aan de kleur '+c.dataset.n+'.')}
 })});
 var q=new URLSearchParams(location.search),msg=document.getElementById('f-msg');
 if(msg){var t='';
