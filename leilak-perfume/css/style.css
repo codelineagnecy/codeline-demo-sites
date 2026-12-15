@@ -1,20 +1,20 @@
 
-@font-face{font-family:"Bodoni Moda";src:url(../fonts/bodoni-moda-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Bodoni Moda";src:url(../fonts/bodoni-moda-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Bodoni Moda";src:url(../fonts/bodoni-moda-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:Tajawal;src:url(../fonts/tajawal-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Tajawal;src:url(../fonts/tajawal-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Tajawal;src:url(../fonts/tajawal-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Playfair Display";src:url(../fonts/playfair-display-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(../fonts/playfair-display-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(../fonts/playfair-display-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(../fonts/open-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(../fonts/open-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(../fonts/open-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Tajawal;src:url(../fonts/tajawal-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:Tajawal;src:url(../fonts/tajawal-arabic-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:Tajawal;src:url(../fonts/tajawal-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:"Aref Ruqaa";src:url(../fonts/aref-ruqaa-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:"Aref Ruqaa";src:url(../fonts/aref-ruqaa-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
-:root{--satijn:#f2e6d2;--champ:#e6d2b3;--ivoor:#fbf6ee;--cacao:#3a2315;--cacao2:#2a190d;--goud:#a37a2f;--goud2:#7a5a22;--lila:#6b5a96;--lijn:#d9c6a5;--mut:#6a5442;--disp:"Bodoni Moda","Aref Ruqaa",serif}
-html[lang=ar]{--disp:"Aref Ruqaa","Bodoni Moda",serif}
+:root{--satijn:#f2e6d2;--champ:#e6d2b3;--ivoor:#fbf6ee;--cacao:#3a2315;--cacao2:#2a190d;--goud:#a37a2f;--goud2:#7a5a22;--lila:#6b5a96;--lijn:#d9c6a5;--mut:#6a5442;--disp:"Playfair Display","Aref Ruqaa",serif}
+html[lang=ar]{--disp:"Aref Ruqaa","Playfair Display",serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:Tajawal,system-ui,sans-serif;font-size:18px;line-height:1.65;color:var(--cacao);background:var(--ivoor);-webkit-font-smoothing:antialiased}
+body{font-family:"Open Sans",Tajawal,system-ui,sans-serif;font-size:17px;line-height:1.65;color:var(--cacao);background:var(--ivoor);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img,svg{display:block;max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .skip{position:absolute;inset-inline-start:-999px;top:8px;background:#fff;padding:10px 14px;z-index:99}
 .skip:focus{inset-inline-start:8px}
 .wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
-h1,h2,h3{font-family:var(--disp);font-weight:500;line-height:1.12}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.18}
 html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-weight:700;line-height:1.35}
 h2{font-size:clamp(32px,4.6vw,56px);margin-bottom:10px}
 h3{font-size:22px}
@@ -33,8 +33,8 @@ h3{font-size:22px}
 /* kop */
 .kop{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px max(24px,calc((100% - 1180px)/2));background:rgba(251,246,238,.96);border-bottom:1px solid var(--lijn);backdrop-filter:blur(6px)}
 .merk{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1;color:var(--cacao)}
-.merk b{font-family:"Bodoni Moda",serif;font-weight:500;font-size:24px;letter-spacing:.34em;margin-inline-end:-.34em}
-.merk i{font-family:"Bodoni Moda",serif;font-style:normal;font-size:8.5px;letter-spacing:.34em;margin-top:7px;color:var(--goud2);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.merk b{font-family:"Playfair Display",serif;font-weight:500;font-size:24px;letter-spacing:.34em;margin-inline-end:-.34em}
+.merk i{font-family:"Playfair Display",serif;font-style:normal;font-size:8.5px;letter-spacing:.34em;margin-top:7px;color:var(--goud2);display:flex;align-items:center;gap:8px;white-space:nowrap}
 .merk i::before,.merk i::after{content:"";width:18px;height:1px;background:var(--goud)}
 .nav{display:flex;gap:30px;margin-inline-end:auto;margin-inline-start:24px}
 .nav a{text-decoration:none;font-size:17px;font-weight:500}
@@ -55,7 +55,7 @@ h3{font-size:22px}
 .hero{background:linear-gradient(115deg,#f4e8d5 0%,#e8d5b8 34%,#f6ecdc 50%,#e3cdaa 78%,#efdfc6 100%);border-bottom:1px solid var(--lijn);overflow:hidden}
 .hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(36px,6vw,84px) 0 clamp(44px,6vw,90px)}
 h1{display:flex;flex-direction:column;gap:0}
-.elf{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(150px,23vw,300px);line-height:.82;letter-spacing:-.04em;color:var(--goud);margin-inline-start:-.04em}
+.elf{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(150px,23vw,300px);line-height:.82;letter-spacing:-.04em;color:var(--goud);margin-inline-start:-.04em}
 .nieuw{font-size:clamp(28px,3.6vw,46px);margin-top:10px}
 .slogan{font-family:var(--disp);font-size:clamp(22px,2.4vw,30px);margin-top:26px;line-height:1.25}
 html[lang=ar] .slogan{font-weight:700}
@@ -84,7 +84,7 @@ html[lang=ar] .slogan{font-weight:700}
 .usp{list-style:none;display:flex;justify-content:center;gap:10px 36px;flex-wrap:wrap;background:var(--satijn);border-bottom:1px solid var(--lijn);padding:9px 16px;font-size:14.5px;font-weight:500;color:var(--goud2)}
 .merken{border-bottom:1px solid var(--lijn);background:#fff}
 .merken ul{list-style:none;display:flex;gap:6px 30px;flex-wrap:wrap;justify-content:center;padding:22px 0}
-.merken button{background:none;border:0;font-family:"Bodoni Moda",serif;font-size:19px;color:var(--cacao);padding:4px 2px;border-bottom:1px solid transparent}
+.merken button{background:none;border:0;font-family:"Playfair Display",serif;font-size:19px;color:var(--cacao);padding:4px 2px;border-bottom:1px solid transparent}
 .merken button:hover{border-color:var(--goud)}
 .zoek{display:block;margin-bottom:30px}
 .zoek input{width:100%;max-width:520px;font:inherit;padding:13px 16px;border:1px solid var(--lijn);background:#fff;border-radius:0}
@@ -119,7 +119,7 @@ html[lang=ar] .slogan{font-weight:700}
 .bruin h2{color:#f6e8cf}
 .stappen{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:36px;counter-reset:s}
 .stappen li{counter-increment:s;border-top:1px solid rgba(243,229,205,.35);padding-top:20px}
-.stappen li::before{content:counter(s);font-family:"Bodoni Moda",serif;font-size:56px;line-height:1;color:#d9b36b;display:block;margin-bottom:12px}
+.stappen li::before{content:counter(s);font-family:"Playfair Display",serif;font-size:56px;line-height:1;color:#d9b36b;display:block;margin-bottom:12px}
 .stappen h3{color:#f6e8cf;margin-bottom:6px}
 .stappen p{color:#e6d4b5;max-width:34ch}
 .winkelband{background:var(--satijn)}
@@ -131,6 +131,23 @@ html[lang=ar] .slogan{font-weight:700}
 .gegevens{display:grid;grid-template-columns:minmax(110px,160px) 1fr;gap:16px 24px}
 .gegevens dt{color:var(--goud2);font-weight:500}
 .gegevens a{text-underline-offset:4px}
+
+.naamnoot{margin-top:18px;font-size:15px;color:var(--goud2)}
+.grootlogo{width:min(360px,100%);justify-self:center}
+.duo-top{align-items:start}
+.drie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.drie>div{border-top:2px solid var(--goud);padding-top:18px}
+.drie h3{margin-bottom:8px}
+.drie p{color:var(--mut);max-width:36ch}
+.rij{list-style:none;display:flex;gap:clamp(8px,3vw,40px);justify-content:center;align-items:flex-end}
+.rij li{flex:1;max-width:150px}
+.rij img{width:100%;height:clamp(120px,18vw,210px);object-fit:contain;object-position:center bottom}
+.verhaal{max-width:760px}
+.voorbeeld{margin-top:14px;padding:16px 18px;border:1px dashed var(--goud);background:#fff9ef;color:var(--mut)}
+.formulier{display:grid;gap:18px}
+.formulier label{display:grid;gap:6px;font-weight:600}
+.formulier input,.formulier select,.formulier textarea{font:inherit;font-weight:400;padding:12px 14px;border:1px solid var(--lijn);background:#fff;border-radius:0;width:100%}
+.formulier .wa-knop{margin-top:4px}
 /* mand */
 .sluier{position:fixed;inset:0;background:rgba(42,25,13,.5);z-index:40}
 .lade{position:fixed;inset-block:0;inset-inline-end:0;width:min(440px,100%);background:var(--ivoor);z-index:41;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.2)}
@@ -143,7 +160,7 @@ html[dir=rtl] .lade{box-shadow:12px 0 40px rgba(0,0,0,.2)}
 .leeg{color:var(--mut)}
 .regels{list-style:none}
 .regel{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--lijn);align-items:center}
-.regel b{font-family:var(--disp);font-weight:500;font-size:18px;line-height:1.2}
+.regel b{font-family:var(--disp);font-weight:700;font-size:18px;line-height:1.2}
 .regel .sub{font-size:14.5px;color:var(--mut)}
 .aant{display:inline-flex;align-items:center;border:1px solid var(--lijn)}
 .aant button{background:none;border:0;width:36px;height:36px;font-size:20px}
@@ -170,15 +187,18 @@ html[dir=rtl] .lade{box-shadow:12px 0 40px rgba(0,0,0,.2)}
 @media (max-width:980px){
   .hero-in{grid-template-columns:1fr}
   .raster{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .nav{display:none}
+  .kop{flex-wrap:wrap;row-gap:6px}
+  .nav{order:3;width:100%;margin:0;gap:22px;justify-content:flex-start;border-top:1px solid var(--lijn);padding-top:8px}
+  .nav a{font-size:15.5px}
 }
 @media (max-width:700px){
   body{font-size:17px}
   .raster{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 16px}
-  .stappen{grid-template-columns:1fr}
+  .stappen,.drie{grid-template-columns:1fr}
   .duo,.voet-in{grid-template-columns:1fr}
   .plank{grid-template-columns:repeat(4,1fr)}
   .merk .logo{height:42px}
+  .usp li:nth-child(n+2){display:none}
   .mandje span:not(.aantal){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .kop{gap:10px}
   .voeg{padding:8px 12px;font-size:15px}

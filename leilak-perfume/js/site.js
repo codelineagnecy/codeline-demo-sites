@@ -81,5 +81,17 @@ document.querySelectorAll('.voeg').forEach(function(b){b.addEventListener('click
   b.classList.add('ok');b.textContent=tr('added');
   setTimeout(function(){b.classList.remove('ok');b.textContent=tr('add')},1400)
 })});
+var cf=document.getElementById('cf');
+if(cf){
+  var cn=document.getElementById('cf-naam'),co=document.getElementById('cf-onderwerp'),cb=document.getElementById('cf-bericht'),cs=document.getElementById('cf-send');
+  var cfLink=function(){
+    var ar=lang==='ar',n=(cn.value||'').trim(),m=(cb.value||'').trim(),top=co.options[co.selectedIndex].textContent;
+    var msg=(ar?'مرحباً ليلك،\n':'Hallo Leilak,\n')+top+(m?'\n'+m:'')+(n?'\n'+(ar?'الاسم: ':'Naam: ')+n:'');
+    cs.href='https://wa.me/'+D.WA+'?text='+encodeURIComponent(msg)
+  };
+  [cn,co,cb].forEach(function(e){e.addEventListener('input',cfLink);e.addEventListener('change',cfLink)});
+  document.getElementById('taal').addEventListener('click',function(){setTimeout(cfLink,0)});
+  cfLink();
+}
 applyLang();
 })();
