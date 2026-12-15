@@ -63,9 +63,33 @@ html[lang=ar] .slogan{font-weight:700}
 .plank{display:grid;grid-template-columns:repeat(6,1fr);gap:26px 8px;align-items:end;padding:0 4px}
 .hv{display:block;position:relative;text-decoration:none;padding-bottom:12px;border-bottom:2px solid var(--goud);transition:transform .25s}
 .hv:hover{transform:translateY(-8px)}
-.hv .vial{width:100%;height:auto}
 @keyframes op{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 .hv{animation:op .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.15s + var(--i) * .07s)}
+
+.merk .logo{height:54px;width:auto}
+.merk-v .logo{height:92px;filter:brightness(0) invert(.92);opacity:.92}
+.hv img{width:100%;height:clamp(110px,13vw,176px);object-fit:contain;object-position:center bottom}
+.vak{overflow:hidden}
+.vak{position:relative}
+.vak img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.prod:hover .vak img{transform:scale(1.045)}
+.acc{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.acc li{font-size:13.5px;line-height:1;padding:6px 10px;border:1px solid var(--lijn);color:var(--mut);background:#fff9ef}
+.alle{margin-top:8px}
+.alle{text-align:center}
+.alle summary{font-size:14px;color:var(--lila);font-weight:500;cursor:pointer;list-style:none;display:inline-block;text-decoration:underline;text-underline-offset:4px}
+.alle summary::-webkit-details-marker{display:none}
+.alle[open] summary{margin-bottom:0}
+/* usp + merken */
+.usp{list-style:none;display:flex;justify-content:center;gap:10px 36px;flex-wrap:wrap;background:var(--satijn);border-bottom:1px solid var(--lijn);padding:9px 16px;font-size:14.5px;font-weight:500;color:var(--goud2)}
+.merken{border-bottom:1px solid var(--lijn);background:#fff}
+.merken ul{list-style:none;display:flex;gap:6px 30px;flex-wrap:wrap;justify-content:center;padding:22px 0}
+.merken button{background:none;border:0;font-family:"Bodoni Moda",serif;font-size:19px;color:var(--cacao);padding:4px 2px;border-bottom:1px solid transparent}
+.merken button:hover{border-color:var(--goud)}
+.zoek{display:block;margin-bottom:30px}
+.zoek input{width:100%;max-width:520px;font:inherit;padding:13px 16px;border:1px solid var(--lijn);background:#fff;border-radius:0}
+.zoek input:focus-visible{outline-offset:1px}
+.geen{margin-top:20px;color:var(--mut)}
 /* shop */
 .sec{padding:clamp(56px,8vw,110px) 0}
 .shop-kop{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
@@ -74,16 +98,19 @@ html[lang=ar] .slogan{font-weight:700}
 .filters button[aria-pressed=true]{border-color:var(--goud);color:var(--cacao)}
 .raster{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 24px}
 .prod{display:flex;flex-direction:column}
-.vak{background:var(--satijn);aspect-ratio:1/1;display:grid;place-items:center;margin-bottom:16px;transition:background .25s}
-.prod:hover .vak{background:var(--champ)}
-.vak .vial{height:66%;width:auto}
+.prod{text-align:center;align-items:center}
+.vak{background:#fff;border:1px solid var(--lijn);width:100%;aspect-ratio:1/1;display:grid;place-items:center;margin-bottom:16px;transition:border-color .25s}
+.prod:hover .vak{border-color:var(--goud)}
 .prod h3{font-size:21px;line-height:1.2}
-.merkn{color:var(--mut);font-size:15.5px;min-height:1.65em}
-.meta{font-size:14.5px;color:var(--goud2);margin-top:2px}
+.merkn{font-weight:700;font-size:15.5px}
+.meta{font-size:14.5px;color:var(--goud2);margin-top:auto;padding-top:14px;display:flex;gap:10px;align-items:center;justify-content:center}
+.tag{border:1px solid var(--mut);color:var(--mut);padding:1px 8px;font-size:13px}
+.lev{font-size:13.5px;color:#5b8a62;margin-top:10px;line-height:1.35;max-width:26ch}
 .prijs{margin-top:6px}
-.prijs b{font-size:19px}
+.prijs b{font-size:26px;color:var(--lila);font-weight:700}
+.prijs sup{font-size:.55em;vertical-align:top;position:relative;top:.12em}
 .ex{font-size:12.5px;color:var(--mut);margin-inline-start:6px}
-.voeg{margin-top:12px;align-self:flex-start;background:none;border:2px solid var(--cacao);padding:8px 18px;font-weight:700;font-size:16px;transition:background .2s,color .2s}
+.voeg{margin-top:12px;align-self:stretch;background:none;border:2px solid var(--cacao);padding:8px 18px;font-weight:700;font-size:16px;transition:background .2s,color .2s}
 .voeg:hover{background:var(--cacao);color:#fbf1de}
 .voeg.ok{background:var(--lila);border-color:var(--lila);color:#fff}
 .prod.weg{display:none}
@@ -151,12 +178,8 @@ html[dir=rtl] .lade{box-shadow:12px 0 40px rgba(0,0,0,.2)}
   .stappen{grid-template-columns:1fr}
   .duo,.voet-in{grid-template-columns:1fr}
   .plank{grid-template-columns:repeat(4,1fr)}
-  .merk b{font-size:19px}
+  .merk .logo{height:42px}
   .mandje span:not(.aantal){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .kop{gap:10px}
   .voeg{padding:8px 12px;font-size:15px}
-}
-@media (max-width:420px){
-  .merk i{font-size:7px}
-  .merk i::before,.merk i::after{width:8px}
 }

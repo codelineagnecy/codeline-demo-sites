@@ -9,6 +9,8 @@ function tr(k){return T[k]?T[k][lang==='ar'?1:0]:k}
 function applyLang(){
   html.lang=lang;html.dir=lang==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-t]').forEach(function(e){var k=e.getAttribute('data-t');if(T[k])e.textContent=tr(k)});
+  document.querySelectorAll('[data-ph]').forEach(function(e){e.placeholder=tr(e.getAttribute('data-ph'))});
+  document.querySelectorAll('[data-ak]').forEach(function(e){var a=D.A[e.getAttribute('data-ak')];if(a)e.textContent=a[lang==='ar'?1:0]});
   document.querySelectorAll('[data-ta]').forEach(function(e){e.setAttribute('aria-label',tr(e.getAttribute('data-ta')))});
   render();
 }
@@ -17,7 +19,20 @@ document.getElementById('taal').addEventListener('click',function(){lang=lang===
 var fbtn=document.querySelectorAll('.filters button');
 fbtn.forEach(function(b){b.addEventListener('click',function(){
   fbtn.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
-  var f=b.dataset.f;document.querySelectorAll('.prod').forEach(function(p){p.classList.toggle('weg',f!=='all'&&p.dataset.cat!==f)})
+  F=b.dataset.f;flt()
+})});
+var F='all',zq=document.getElementById('zoek');
+function flt(){
+  var q=(zq.value||'').trim().toLowerCase(),n=0;
+  document.querySelectorAll('.prod').forEach(function(p){
+    var ok=(F==='all'||p.dataset.cat===F)&&(!q||p.dataset.search.indexOf(q)>-1);
+    p.classList.toggle('weg',!ok);if(ok)n++});
+  document.getElementById('geen').hidden=n>0
+}
+if(zq)zq.addEventListener('input',flt);
+document.querySelectorAll('.merken button').forEach(function(b){b.addEventListener('click',function(){
+  zq.value=b.dataset.q;F='all';fbtn.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f==='all'?'true':'false')});flt();
+  document.getElementById('shop').scrollIntoView()
 })});
 /* mand */
 var lade=document.getElementById('lade'),sl=document.getElementById('sluier'),mb=document.getElementById('mandje');
