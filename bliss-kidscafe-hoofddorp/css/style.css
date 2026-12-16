@@ -1,7 +1,7 @@
-@font-face{font-family:"Fredoka";src:url(../fonts/fredoka-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Fredoka";src:url(../fonts/fredoka-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:"Inter";src:url(../fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Inter";src:url(../fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
-:root{--bg:#fbf4da;--bg2:#f2e7b8;--ink:#3b1659;--mut:rgba(59,22,89,.74);--acc:#b04f08;--acc_ink:#ffffff;--line:rgba(59,22,89,.2);--paper:#fffdf2;--paper_ink:#3b1659;--fh:Fredoka,'Trebuchet MS',sans-serif;--fw:500}
+:root{--bg:#fbf4da;--bg2:#f2e7b8;--ink:#3b1659;--mut:rgba(59,22,89,.74);--acc:#b04f08;--acc_ink:#ffffff;--line:rgba(59,22,89,.2);--paper:#fffdf2;--paper_ink:#3b1659;--fh:Fredoka,'Trebuchet MS',sans-serif;--fw:600}
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
@@ -117,3 +117,140 @@ h2{font-size:clamp(1.8rem,3.4vw,2.7rem)}
 .agenda p{grid-column:2;opacity:.74;font-size:.95rem}
 .agenda .tijd{grid-column:3;grid-row:1;white-space:nowrap;font-size:.92rem;opacity:.8}
 @media(max-width:620px){.agenda li{grid-template-columns:1fr}.agenda p,.agenda .tijd{grid-column:1;grid-row:auto}}
+
+/* ===== Bliss speels ===== */
+:root{--pink:#c2185b;--blue:#1b6fb5;--teal:#0b7a6b;--sun:#ffd23f;--paars:#3b1659;--oranje:#b04f08}
+.bliss{background:#fbf4da}
+html{overflow-x:clip}.bliss main{overflow-x:clip}
+.bliss h1,.bliss h2{letter-spacing:0}
+.bliss h1{font-size:clamp(2.4rem,5vw,4.1rem);line-height:1.06}
+.bliss .kicker{display:inline-block;background:var(--sun);color:var(--paars);padding:5px 16px;border-radius:99px;transform:rotate(-2deg);font-weight:600}
+.bliss .blok{border-top:0;position:relative}
+.bliss .logo img{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.bliss .logo:hover img{transform:rotate(-14deg) scale(1.12)}
+.bliss .nav a{border:0;padding:7px 16px;border-radius:99px;transition:background .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
+.bliss .nav a:hover,.bliss .nav a[aria-current]{background:var(--sun);transform:rotate(-3deg) scale(1.06)}
+.bliss .kop.vast{background:#fbf4da;box-shadow:0 4px 0 rgba(59,22,89,.08)}
+
+/* knoppen */
+.bliss .knop{border-radius:99px;padding:15px 30px;font-size:1.02rem;box-shadow:0 5px 0 #6e2f03;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;filter:none}
+.bliss .knop:hover{transform:translateY(-4px) rotate(-2deg) scale(1.05);box-shadow:0 9px 0 #6e2f03;filter:none}
+.bliss .knop:active{transform:translateY(3px) scale(.97);box-shadow:0 1px 0 #6e2f03}
+.bliss .tekstlink{border:0;background:linear-gradient(var(--sun),var(--sun)) 0 100%/100% 8px no-repeat;padding:0 2px;transition:background-size .25s}
+.bliss .tekstlink:hover{background-size:100% 100%}
+
+/* hero */
+.bliss .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 20%,#ffe9a8 0,transparent 42%),#fbf4da;padding-bottom:clamp(90px,10vw,140px)}
+.bliss .hero-in{position:relative;z-index:2}
+.bliss .blok>.wrap{position:relative;z-index:2}
+.bliss h1 .w{display:inline-block;opacity:0;transform:translateY(40px) scale(.7) rotate(-6deg);animation:pop .7s cubic-bezier(.34,1.56,.64,1) forwards;animation-delay:calc(var(--i)*90ms + 120ms)}
+.bliss .hero .lead,.bliss .hero .acties,.bliss .hero .kicker,.bliss .hero .logo-rond{opacity:0;animation:fadeup .7s ease forwards}
+.bliss .hero .kicker{animation-delay:.05s}.bliss .hero .logo-rond{animation-delay:0s}
+.bliss .hero .lead{animation-delay:.75s}.bliss .hero .acties{animation-delay:.95s}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.bliss .logo-rond{animation:fadeup .7s ease forwards,wob 5s ease-in-out 1s infinite;box-shadow:0 0 0 6px #fff,0 0 0 10px var(--sun)}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) scale(1.04)}}
+.bliss .hero-r .a{border:8px solid #fff;border-radius:90px 26px 90px 26px;box-shadow:14px 14px 0 var(--pink);animation:bob 6s ease-in-out infinite;background:#fff}
+.bliss .hero-r .b{border:7px solid #fff;border-radius:50%;box-shadow:8px 8px 0 var(--blue);animation:bob 5s ease-in-out -2s infinite reverse;transform-origin:center;width:42%}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}
+.sticker{position:absolute;z-index:5;top:-26px;left:-34px;width:clamp(104px,13vw,150px);aspect-ratio:1;border-radius:50%;background:var(--oranje);color:#fff;display:grid;place-items:center;box-shadow:0 6px 0 #6e2f03;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sticker:hover{transform:scale(1.12) rotate(8deg)}
+.sticker svg.ring{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);animation:spin 18s linear infinite}
+.sticker b{font-family:var(--fh);font-weight:var(--fw);font-size:clamp(1rem,1.7vw,1.4rem);text-align:center;line-height:1.05;z-index:2}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.sticker{left:auto;right:-6px;top:-30px}.bliss .hero-r .a{box-shadow:9px 9px 0 var(--pink);border-radius:70px 20px 70px 20px}}
+
+/* zwevende vormen */
+.vbox{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.vorm{position:absolute;z-index:1;pointer-events:none;will-change:transform}
+.vorm svg{display:block;animation:zweef var(--d,7s) ease-in-out var(--dl,0s) infinite}
+@keyframes zweef{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(var(--r,18deg))}}
+.vorm.draai svg{animation:spin var(--d,14s) linear infinite}
+
+/* band met woorden */
+.band{position:relative;z-index:3;background:var(--paars);color:var(--sun);transform:rotate(-1.6deg);margin:-34px -20px 0;overflow:hidden;padding:16px 0;box-shadow:0 8px 0 rgba(59,22,89,.15)}
+.band-in{display:flex;width:max-content;animation:band 28s linear infinite}
+.band:hover .band-in{animation-play-state:paused}
+.band span{font-family:var(--fh);font-weight:var(--fw);font-size:clamp(1.25rem,2.4vw,1.9rem);white-space:nowrap;display:inline-flex;align-items:center;gap:26px;padding-right:26px}
+.band span i{display:inline-block;width:.8em;height:.8em;background:var(--pink);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:spin 6s linear infinite}
+.band span:nth-child(3n+2) i{background:#5ed6a4}.band span:nth-child(3n) i{background:#5bc0ff}
+@keyframes band{to{transform:translateX(-50%)}}
+
+/* golven en kleurvlakken */
+.bliss main>section:nth-of-type(n+3):before,.bliss main>section.golf:before{content:"";position:absolute;left:0;right:0;top:1px;height:34px;background:var(--sec);transform:translateY(-100%);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34V16C10 4 20 4 30 16s20 12 30 0 20-12 30 0 20 12 30 0V34z'/%3E%3C/svg%3E") 0 100%/120px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34V16C10 4 20 4 30 16s20 12 30 0 20-12 30 0 20 12 30 0V34z'/%3E%3C/svg%3E") 0 100%/120px 100% repeat-x;pointer-events:none}
+.bliss main>section:nth-of-type(2){--sec:#fff3b8;background:#fff3b8;padding-top:clamp(100px,11vw,150px)}
+.bliss main>section:nth-of-type(3){--sec:#fff3b8;background:#fff3b8;padding-top:0}
+.bliss main>section:nth-of-type(3):before{display:none}
+.bliss main>section:nth-of-type(4){--sec:var(--paars);background:var(--paars);color:#fbf4da}
+.bliss main>section:nth-of-type(4) .knop{background:var(--sun);color:var(--paars);box-shadow:0 5px 0 #b9920f}
+.bliss main>section:nth-of-type(4) .knop:hover{box-shadow:0 9px 0 #b9920f}
+.bliss main>section:nth-of-type(4) h2{color:var(--sun)}
+.bliss main>section:nth-of-type(5){--sec:#d6efff;background:#d6efff}
+.bliss main>section#menu{--sec:#ffdcc4;background:#ffdcc4}
+.bliss main>section:nth-of-type(7){--sec:#d4f4e3;background:#d4f4e3}
+.bliss main>section#contact{--sec:#fbf4da;background:#fbf4da}
+
+/* verhaal en foto's */
+.bliss .galerij{gap:clamp(14px,2.4vw,30px)}
+.bliss .galerij .foto{background:#fff;border:8px solid #fff;border-radius:26px;box-shadow:0 8px 0 rgba(59,22,89,.14);transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.bliss .galerij .foto:nth-child(1){--tilt:-3deg}.bliss .galerij .foto:nth-child(2){--tilt:2.2deg;margin-top:26px}.bliss .galerij .foto:nth-child(3){--tilt:-1.8deg}
+.bliss .galerij .foto.in{transform:rotate(var(--tilt))}
+.bliss .galerij .foto.in:hover{transform:rotate(0) scale(1.07) translateY(-6px);box-shadow:0 18px 0 rgba(59,22,89,.18);z-index:2}
+.bliss .galerij .foto img{transition:transform .6s}.bliss .galerij .foto:hover img{transform:scale(1.08)}
+
+/* agenda als kaarten */
+.bliss .agenda{margin-top:0;counter-reset:a}
+.bliss .agenda li{background:#fff;border:0;border-radius:26px;padding:18px 24px;margin-bottom:16px;box-shadow:0 6px 0 rgba(27,111,181,.22);align-items:center;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .25s;--c:var(--pink)}
+.bliss .agenda li:last-child{border:0}
+.bliss .agenda li:nth-child(4n+2){--c:var(--blue)}.bliss .agenda li:nth-child(4n+3){--c:var(--teal)}.bliss .agenda li:nth-child(4n){--c:var(--oranje)}
+.bliss .agenda li:hover{transform:translateY(-5px) rotate(-.8deg);box-shadow:0 12px 0 rgba(27,111,181,.25)}
+.bliss .agenda time{background:var(--c);color:#fff;border-radius:18px;padding:10px 8px;text-align:center;transform:rotate(-4deg);transition:transform .35s cubic-bezier(.34,1.56,.64,1);font-family:var(--fh);line-height:1.15}
+.bliss .agenda li:hover time{transform:rotate(4deg) scale(1.1)}
+.bliss .agenda .tijd{background:#fff3b8;padding:5px 12px;border-radius:99px;opacity:1;font-weight:600}
+.bliss .agenda h3{color:var(--paars)}
+@media(max-width:620px){.bliss .agenda time{justify-self:start;padding:8px 16px}}
+
+/* menu, qr, contact */
+.bliss .papier{border-radius:22px;transform:rotate(1.2deg);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.bliss .papier:hover{transform:rotate(-.6deg) scale(1.02)}
+.bliss .regels li{border-radius:14px;padding-inline:8px;margin-inline:-8px;transition:background .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
+.bliss .regels li:hover,.bliss .item:hover{background:#fff3b8;transform:translateX(6px)}
+.bliss .qr-kaart{border-radius:26px;border:6px solid #fff;box-shadow:0 8px 0 rgba(11,122,107,.3);animation:wob 6s ease-in-out infinite}
+.bliss .contact .tekst b{color:var(--oranje)}
+.bliss .voet{background:var(--paars);color:#fbf4da;border:0;position:relative;margin-top:0;padding-top:64px}
+.bliss .voet .mut,.bliss .voet li{color:rgba(251,244,218,.82)}
+.bliss .voet li a:hover{color:var(--sun)}
+.bliss .voet-o{border-color:rgba(251,244,218,.25);color:rgba(251,244,218,.7)}
+.bliss .voet:before{content:"";position:absolute;left:0;right:0;top:1px;height:34px;background:var(--paars);transform:translateY(-100%);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34V16C10 4 20 4 30 16s20 12 30 0 20-12 30 0 20 12 30 0V34z'/%3E%3C/svg%3E") 0 100%/120px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34V16C10 4 20 4 30 16s20 12 30 0 20-12 30 0 20 12 30 0V34z'/%3E%3C/svg%3E") 0 100%/120px 100% repeat-x}
+.bliss .voet-n{color:var(--sun)}
+
+/* menupagina */
+.bliss .pagekop{position:relative;overflow:hidden;background:#fff3b8}
+.bliss .pagekop .wrap{position:relative;z-index:2}
+.bliss .voorbeeld{background:#fff;border:2px dashed var(--pink);border-radius:18px}
+.bliss .voorbeeld b{background:var(--pink);border-radius:99px;padding:2px 12px}
+.bliss .cats{background:#fbf4da;border:0;box-shadow:0 4px 0 rgba(59,22,89,.08)}
+.bliss .cats a{border:0;background:var(--c,var(--blue));color:#fff;font-weight:600;padding:8px 18px;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.bliss .cats a:nth-child(2){--c:var(--pink)}.bliss .cats a:nth-child(3){--c:var(--teal)}
+.bliss .cats a:hover{transform:translateY(-3px) rotate(-3deg) scale(1.08)}
+.bliss .papier-vol{background:#fffdf2}
+.bliss .cat header{border-bottom:5px dotted var(--sun)}
+.bliss .item{border-radius:14px;padding-inline:10px;margin-inline:-10px;transition:background .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
+
+/* verschijnen: poppetje */
+.bliss .rv{opacity:0;transform:translateY(34px) scale(.92) rotate(-1.5deg);transition:opacity .6s ease,transform .8s cubic-bezier(.34,1.56,.64,1)}
+.bliss .rv.in{opacity:1;transform:none}
+.bliss .galerij .foto.rv.in{transform:rotate(var(--tilt))}
+.bliss .galerij .foto.rv.in:hover{transform:rotate(0) scale(1.07) translateY(-6px)}
+.bliss .agenda li.rv{transition:opacity .6s ease,transform .8s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+
+@media(max-width:900px){.hero>.vorm:nth-of-type(3),.hero>.vorm:nth-of-type(5),.hero>.vorm:nth-of-type(6){display:none}.pagekop .vorm:nth-of-type(2){display:none}}
+.bliss .it-k .stip{flex:1}
+/* confetti */
+.confetti{position:fixed;z-index:999;width:11px;height:11px;pointer-events:none;border-radius:2px}
+@media(prefers-reduced-motion:reduce){
+ .bliss *,.bliss *:before,.bliss *:after{animation:none!important;transition:none!important}
+ .bliss h1 .w,.bliss .hero .lead,.bliss .hero .acties,.bliss .hero .kicker,.bliss .hero .logo-rond{opacity:1;transform:none}
+ .bliss .rv{opacity:1;transform:none}
+}
