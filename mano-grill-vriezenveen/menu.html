@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Menu en bestellen | Mano Grill</title>
+<meta name="description" content="Concept: Mano Grill in Vriezenveen. Grill, pizza, kapsalon en meer. Hier eten, afhalen of bezorgen.">
+<link rel="icon" href="img/logo.png"><link rel="stylesheet" href="css/style.css"></head>
+<body class="p-menu">
+<div class="bar">Conceptontwerp van CodeLine Agency, niet de officiële website van Mano Grill. Bestellen werkt hier als demo.</div>
+<header class="nav"><div class="in"><a class="brand" href="index.html"><img src="img/logo.png" alt="" width="34" height="32"><span>MANO GRILL</span></a>
+<nav id="menu"><a href="index.html">Home</a><a href="menu.html" aria-current="page">Menu en bestellen</a><a href="contact.html">Contact en locatie</a></nav>
+<button class="cartbtn" id="cartbtn" aria-label="Winkelwagen openen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg><span class="cnt" id="cnt">0</span><span class="tot" id="navtot"></span></button>
+<button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div></header>
+<main><section class="phead"><div class="wrap"><h1>Menu en <span class="fire">bestellen</span></h1><p class="lead">Tik op de plus om iets toe te voegen. De openingskorting van 20% wordt in je bestelling verrekend.</p></div></section>
+<div class="tabs" id="tabs"><div class="wrap"><a href="#grill" class="on">Lava Grill</a><a href="#pizza">Pizza</a><a href="#kapsalon">Kapsalon en döner box</a></div></div>
+<section class="mn"><div class="wrap" id="menu-root"></div>
+<div class="wrap"><p class="note center" style="margin-top:34px">Dit is een selectie van de kaart. Er zijn nog 11 andere pizza's, en meer gerechten zoals shoarma en frituur. De volledige kaart staat op mano-grill.nl.</p></div></section>
+<button class="floatcart" id="floatcart" aria-label="Bekijk je bestelling"><span class="fc1"><b id="fc-n">0</b> items</span><span class="fc2" id="fc-t">€ 0,00</span><span class="fc3">Bekijk bestelling</span></button>
+<dialog id="opt"><form method="dialog" id="optform"><h3 id="opt-t">Rijst of friet?</h3><p class="note" id="opt-d"></p><div class="ccs"><label class="cc"><input type="radio" name="o" value="Rijst" checked><span>Rijst</span></label><label class="cc"><input type="radio" name="o" value="Friet"><span>Friet</span></label></div><div class="orow"><button type="button" class="btn ghost" id="opt-x">Annuleren</button><button class="btn" id="opt-ok" value="ok">Toevoegen</button></div></form></dialog></main>
+<footer><div class="wrap cols"><div><div class="brand"><img src="img/logo.png" alt="" width="34" height="32"><span>MANO GRILL</span></div><p>Authentieke grillgerechten met rijst.<br>Hier eten, afhalen of bezorgen.</p></div>
+<div><h4>Adres</h4><p><a href="https://www.google.com/maps/search/?api=1&query=Westeinde+48E+Vriezenveen" rel="noopener">Westeinde 48E, Vriezenveen</a><br><a href="https://www.instagram.com/mano_grill/" rel="noopener">@mano_grill op Instagram</a></p></div>
+<div><h4>Pagina's</h4><p><a href="index.html">Home</a><br><a href="menu.html">Menu en bestellen</a><br><a href="contact.html">Contact en locatie</a><br><a href="keuken.html">Keukenscherm (demo)</a></p></div></div>
+<div class="wrap legal">Conceptontwerp door CodeLine Agency, niet de officiële website. Menu en prijzen volgens de menukaart op het Instagram-profiel van Mano Grill.</div></footer>
+<aside id="drawer" class="drawer" aria-label="Winkelwagen" aria-hidden="true"><div class="dh"><h3>Jouw bestelling</h3><button class="x" id="dclose" aria-label="Sluiten">&times;</button></div><div class="db" id="dbody"></div><div class="df" id="dfoot"></div></aside><div class="scrim" id="scrim"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/site.js"></script></body></html>
