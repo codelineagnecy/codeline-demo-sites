@@ -1,0 +1,7 @@
+import{maakHuis,cl,ease}from'./huis.js';
+const doos=document.querySelector('.maq'),c=doos.querySelector('canvas'),b=[...doos.querySelectorAll('[data-k]')],sch=doos.querySelector('.schemer');let H;
+try{H=maakHuis(c)}catch(e){doos.querySelector('.poster').style.opacity=1;doos.querySelector('.bed').hidden=true}
+if(H){const D={aan:0,gevel:0,koz:0,til:0,nacht:0,az:.7,pol:1.1,af:35,ly:2.9,lx:1.7,sx:0,sy:-.03},st={...D};let vuil=1;const stil=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ b.forEach(k=>k.onclick=()=>{const o=k.getAttribute('aria-pressed')!='true';k.setAttribute('aria-pressed',o);D[k.dataset.k]=+o;if(k.dataset.k=='til'){D.pol=o?.84:1.1;D.af=o?27:35;D.ly=o?1.4:2.9;D.az=o?.12:.7}vuil=1});
+ let p=null;c.onpointerdown=e=>{p=e.clientX;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(p!=null){D.az-=(e.clientX-p)*.008;p=e.clientX;vuil=1}};c.onpointerup=c.onpointercancel=()=>p=null;c.onkeydown=e=>{if(e.key=='ArrowLeft'||e.key=='ArrowRight'){D.az+=e.key=='ArrowLeft'?.2:-.2;vuil=1;e.preventDefault()}};
+ let t0=performance.now();const lus=t=>{const dt=Math.min(.05,(t-t0)/1000);t0=t;if(vuil){let r=0;for(const k in D){const lin=['aan','gevel','koz','til'].includes(k);const v=D[k]-st[k];if(stil)st[k]=D[k];else if(lin)st[k]+=Math.sign(v)*Math.min(Math.abs(v),dt/(k=='aan'?2.6:1.7));else st[k]+=v*Math.min(1,dt*6);r+=Math.abs(D[k]-st[k])}Object.assign(H.st,st);sch.style.opacity=st.nacht;H.teken();vuil=r>.002}requestAnimationFrame(lus)};new ResizeObserver(()=>vuil=1).observe(doos);requestAnimationFrame(lus)}
