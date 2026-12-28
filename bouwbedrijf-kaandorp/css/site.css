@@ -1,6 +1,6 @@
 @font-face{font-family:"Young Serif";src:url(../fonts/young-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;src:url(../fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{--inkt:#15161e;--kalk:#f3f2ee;--wit:#fff;--steen:#d3a75f;--noot:#6d4632;--schemer:#1b1c33;--grijs:#5a5a62;--lijn:#d8d5cc}
+:root{--inkt:#141a29;--kalk:#f3f2ee;--wit:#fff;--steen:#d3a75f;--noot:#6d4632;--schemer:#1c2338;--grijs:#5a5a62;--lijn:#d8d5cc}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font:400 18px/1.6 Figtree,system-ui,sans-serif;color:var(--inkt);background:var(--kalk);overflow-x:clip}
 h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}h1{font-size:clamp(42px,6.2vw,88px)}h2{font-size:clamp(34px,4.4vw,62px)}h3{font-size:clamp(23px,2vw,29px)}
 a{color:inherit}img{display:block;max-width:100%}.in{width:min(1240px,100% - 40px);margin-inline:auto}
@@ -45,3 +45,10 @@ footer{background:var(--inkt);color:#fff;padding:70px 0 34px}footer .in{display:
 .twee,.pro,.dienst li,footer .in{grid-template-columns:minmax(0,1fr)}.pro:nth-child(even) .b{order:0}.k7,.k5{grid-column:1/-1;margin-top:0!important}.pag{padding:120px 0 44px}.maq{min-height:600px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:820px) and (max-height:740px){.stap:first-child h1{font-size:33px}.stap h2{font-size:29px}.stap p{font-size:16px;line-height:1.45}.stap .rij{margin-top:14px}.stap>.in{padding-bottom:20px}}
+
+/* logo en huiskleur */
+.kop,.licht .kop,.kop.licht,.kop.vast,.kop.open{background:rgba(20,26,41,.985);color:#fff;box-shadow:none}.kop .in{height:96px}.merk img{height:74px;width:auto}footer .merk img{width:min(300px,100%);height:auto}
+.kop nav a.knop,.kop.vast nav a.knop,.kop.licht nav a.knop,.kop.open nav a.knop{background:#fff;color:var(--inkt)!important}.kop nav a.knop:hover{background:var(--steen)!important}
+@media(max-width:820px){.kop .in{height:78px}.merk img{height:60px}.kop nav{top:78px;background:var(--inkt);color:#fff}.kop nav a:not(.knop){border-color:#363d50}}
+@media(min-width:821px){.stap>.in{padding-top:96px}}
+@media(min-width:821px) and (max-height:820px){h1{font-size:clamp(42px,5vw,66px)}.stap p{font-size:18px;margin-top:16px}.stap .rij{margin-top:24px}}

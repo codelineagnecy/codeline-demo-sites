@@ -8,7 +8,7 @@ const lees=()=>{const y=-v.getBoundingClientRect().top,h=st[0].offsetHeight;doel
 function toon(s){const i=Math.floor(s),f=traag?Math.round(s-i):ease(cl((s-i-.28)/.6)),a=K[i],b=K[Math.min(i+1,K.length-1)],n=mix(a.nacht,b.nacht,f),kies=Math.min(K.length-1,i+(s-i>.62?1:0));
  st.forEach((e,k)=>e.classList.toggle('op',k==kies&&!(s-i>.42&&s-i<=.62)));knop.forEach((e,k)=>{e.classList.toggle('nu',k==kies);k==kies?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current')});sch.style.opacity=n;wd.style.opacity=1-n;wa.style.opacity=n;kop.classList.toggle('licht',n>.5);
  if(!H){const src=st[kies].dataset.img;if(src!=oud)post.src=oud=src;return}
- for(const k in a)H.st[k]=mix(a[k],b[k],f);H.st.az+=mxs*.12;const m=innerWidth<=820;H.st.sx=m?0:.2;H.st.sy=m?-.155:.02;H.teken()}
+ for(const k in a)H.st[k]=mix(a[k],b[k],f);H.st.az+=mxs*.12;const m=innerWidth<=820;H.st.sx=m?0:.2;H.st.sy=m?-.135:.05;H.teken()}
 function lus(){nu+=(doel-nu)*(traag?1:.11);mxs+=(mx-mxs)*.05;if(Math.abs(doel-nu)<.0004)nu=doel;const sl=nu+mxs*.01+innerWidth*7+innerHeight*13;if(Math.abs(sl-laatst)>1e-5&&v.getBoundingClientRect().bottom>0){laatst=sl;toon(nu)}requestAnimationFrame(lus)}
 addEventListener('scroll',lees,{passive:true});addEventListener('resize',lees);if(!traag&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>mx=e.clientX/innerWidth*2-1,{passive:true});
 knop.forEach((b,i)=>b.onclick=()=>scrollTo({top:v.offsetTop+i*st[0].offsetHeight+2}));
